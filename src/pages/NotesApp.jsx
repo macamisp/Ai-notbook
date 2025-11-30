@@ -58,21 +58,22 @@ export function NotesApp() {
     if (!currentNote) {
         return (
             <MainLayout>
-                <div className="flex items-center justify-center h-full bg-white">
+                <div className="flex items-center justify-center h-full">
                     <div className="text-center max-w-md px-6">
-                        <div className="w-20 h-20 mx-auto mb-6 rounded-lg bg-[#0078d4] flex items-center justify-center shadow-lg">
-                            <StickyNote className="w-10 h-10 text-white" />
+                        <div className="w-24 h-24 mx-auto mb-8 rounded-3xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shadow-2xl animate-float glow-effect">
+                            <StickyNote className="w-12 h-12 text-white" />
                         </div>
-                        <h1 className="text-3xl font-semibold mb-3 text-[#323130]">
+                        <h1 className="text-4xl font-bold mb-4 gradient-text" style={{ fontFamily: 'Outfit, sans-serif' }}>
                             Welcome to AI Notebook
                         </h1>
-                        <p className="text-[#605e5c] mb-8">
-                            Create your first note and start organizing your ideas
+                        <p className="text-gray-600 mb-10 text-lg">
+                            Create your first note and start organizing your ideas with AI-powered assistance
                         </p>
                         <button
                             onClick={handleCreateNewNote}
-                            className="btn-onenote px-8 py-3 rounded font-semibold"
+                            className="btn-onenote px-8 py-4 rounded-xl font-semibold text-base inline-flex items-center gap-2"
                         >
+                            <Plus className="w-5 h-5" />
                             Create Your First Note
                         </button>
                     </div>
@@ -85,31 +86,32 @@ export function NotesApp() {
         <MainLayout>
             <div className="h-full flex flex-col">
                 {/* Top Bar */}
-                <div className="bg-white border-b border-[#e1dfdd] px-6 py-3 flex items-center justify-between">
+                <div className="bg-white/80 backdrop-blur-md border-b border-purple-100 px-8 py-4 flex items-center justify-between shadow-sm">
                     <div className="flex-1">
                         <input
                             type="text"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
                             placeholder="Untitled Note"
-                            className="bg-transparent text-2xl font-semibold text-[#323130] w-full focus:outline-none placeholder-[#a19f9d]"
+                            className="bg-transparent text-3xl font-bold text-gray-800 w-full focus:outline-none placeholder-gray-300"
+                            style={{ fontFamily: 'Outfit, sans-serif' }}
                         />
-                        <div className="flex items-center gap-2 text-xs text-[#605e5c] mt-1">
+                        <div className="flex items-center gap-3 text-xs text-gray-500 mt-2">
                             <span>{new Date(currentNote.updated_at).toLocaleString()}</span>
                             <span>•</span>
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex items-center gap-2">
                                 {isSaving ? (
                                     <>
-                                        <Loader2 className="w-3 h-3 animate-spin" />
-                                        <span>Saving...</span>
+                                        <Loader2 className="w-3.5 h-3.5 animate-spin text-purple-500" />
+                                        <span className="text-purple-600 font-medium">Saving...</span>
                                     </>
                                 ) : saved ? (
                                     <>
-                                        <Check className="w-3 h-3 text-[#107c10]" />
-                                        <span className="text-[#107c10]">Saved</span>
+                                        <Check className="w-3.5 h-3.5 text-green-500" />
+                                        <span className="text-green-600 font-medium">Saved</span>
                                     </>
                                 ) : (
-                                    <span>Unsaved changes</span>
+                                    <span className="text-orange-500 font-medium">Unsaved changes</span>
                                 )}
                             </div>
                         </div>
@@ -117,7 +119,7 @@ export function NotesApp() {
 
                     <button
                         onClick={() => setIsAIOpen(true)}
-                        className="btn-onenote px-4 py-2 rounded font-medium flex items-center gap-2 text-sm ml-4"
+                        className="btn-onenote px-5 py-2.5 rounded-xl font-semibold flex items-center gap-2 text-sm ml-6 glow-effect"
                     >
                         <Sparkles className="w-4 h-4" />
                         Ask AI
@@ -127,7 +129,7 @@ export function NotesApp() {
                 {/* Editor Container */}
                 <div className="flex-1 overflow-auto">
                     <div className="max-w-5xl mx-auto">
-                        <div className="page-container m-6 rounded">
+                        <div className="page-container m-8">
                             <Editor />
                         </div>
                     </div>
