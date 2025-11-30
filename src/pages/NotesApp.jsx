@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { MainLayout } from '../layouts/MainLayout';
 import { Editor } from '../features/editor/Editor';
 import { AIAssistant } from '../features/ai/AIAssistant';
-import { Sparkles, Check, Loader2, StickyNote } from 'lucide-react';
+import { Sparkles, Check, Loader2, StickyNote, Plus } from 'lucide-react';
 import { useNotesStore } from '../store/notesStore';
 import { useEditorStore } from '../store/editorStore';
 
