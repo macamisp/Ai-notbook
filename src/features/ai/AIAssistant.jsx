@@ -26,22 +26,22 @@ export function AIAssistant({ isOpen, onClose }) {
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-y-0 right-0 w-96 bg-white border-l border-[#e1dfdd] shadow-xl flex flex-col z-50">
+        <div className="fixed inset-y-0 right-0 w-96 glass-card border-l border-purple-100 shadow-2xl flex flex-col z-50 animate-slideIn">
             {/* Header */}
-            <div className="p-4 border-b border-[#e1dfdd]">
+            <div className="p-5 border-b border-purple-100 bg-gradient-to-r from-purple-50 to-indigo-50">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded bg-[#0078d4] flex items-center justify-center">
-                            <Sparkles className="w-4 h-4 text-white" />
+                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shadow-lg animate-pulse-glow">
+                            <Sparkles className="w-5 h-5 text-white" />
                         </div>
                         <div>
-                            <h2 className="font-semibold text-[#323130]">AI Assistant</h2>
-                            <p className="text-xs text-[#605e5c]">Get help writing</p>
+                            <h2 className="font-bold text-gray-800" style={{ fontFamily: 'Outfit, sans-serif' }}>AI Assistant</h2>
+                            <p className="text-xs text-gray-500">Powered by AI</p>
                         </div>
                     </div>
                     <button
                         onClick={onClose}
-                        className="text-[#605e5c] hover:text-[#323130] p-1.5 hover:bg-[#f3f2f1] rounded transition-colors"
+                        className="text-gray-500 hover:text-purple-600 p-2 hover:bg-purple-50 rounded-lg transition-all duration-200"
                     >
                         <X className="w-5 h-5" />
                     </button>
