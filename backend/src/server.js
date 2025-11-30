@@ -3,7 +3,9 @@ import cors from 'cors';
 import bodyParser from 'body-parser';
 import dotenv from 'dotenv';
 import notesRouter from './routes/notes.js';
+import authRouter from './routes/auth.js';
 import Note from './models/Note.js';
+import User from './models/User.js';
 
 dotenv.config();
 
@@ -16,6 +18,7 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
 // Routes
+app.use('/api/auth', authRouter);
 app.use('/api/notes', notesRouter);
 
 // Health check
@@ -27,7 +30,9 @@ app.get('/api/health', (req, res) => {
 const startServer = async () => {
     try {
         // Create tables
+        await User.createTable();
         await Note.createTable();
+        await User.addUserIdToNotes();
 
         app.listen(PORT, () => {
             console.log(`🚀 Server running on http://localhost:${PORT}`);

@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
-import { Book, Plus, Settings, Search, Trash2, FileText } from 'lucide-react';
+import { StickyNote, Plus, Search, Trash2, FileText, Clock, LogOut } from 'lucide-react';
 import { useNotesStore } from '../store/notesStore';
+import { useAuthStore } from '../store/authStore';
 
 export function Sidebar() {
     const { notes, currentNote, fetchNotes, createNote, setCurrentNote, deleteNote } = useNotesStore();
+    const { user, logout } = useAuthStore();
 
     useEffect(() => {
         fetchNotes();
@@ -19,7 +21,7 @@ export function Sidebar() {
 
     const handleDeleteNote = async (e, noteId) => {
         e.stopPropagation();
-        if (confirm('Are you sure you want to delete this note?')) {
+        if (confirm('Delete this note?')) {
             try {
                 await deleteNote(noteId);
             } catch (error) {
@@ -29,87 +31,94 @@ export function Sidebar() {
     };
 
     return (
-        <aside className="w-72 bg-gradient-to-b from-gray-900 via-gray-900 to-gray-950 border-r border-gray-800/50 flex flex-col h-screen backdrop-blur-xl">
+        <aside className="w-80 onenote-sidebar flex flex-col h-screen">
             {/* Header */}
-            <div className="p-5 flex items-center gap-3 border-b border-gray-800/50 bg-gradient-to-r from-blue-600/10 to-purple-600/10">
-                <div className="p-2 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg shadow-lg shadow-blue-500/20">
-                    <Book className="w-5 h-5 text-white" />
+            <div className="p-4 border-b border-[#e1dfdd]">
+                <div className="flex items-center gap-3 mb-4">
+                    <div className="w-8 h-8 rounded bg-[#0078d4] flex items-center justify-center">
+                        <StickyNote className="w-5 h-5 text-white" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                        <h1 className="text-base font-semibold text-[#323130]">AI Notebook</h1>
+                        <p className="text-xs text-[#605e5c] truncate">{user?.name || 'User'}</p>
+                    </div>
+                    <button
+                        onClick={logout}
+                        className="p-1.5 hover:bg-[#f3f2f1] rounded transition-colors"
+                        title="Logout"
+                    >
+                        <LogOut className="w-4 h-4 text-[#605e5c]" />
+                    </button>
                 </div>
-                <div>
-                    <span className="font-bold text-lg tracking-tight bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                        AI Notebook
-                    </span>
-                    <p className="text-xs text-gray-500">Smart note-taking</p>
-                </div>
-            </div>
 
-            {/* New Note Button */}
-            <div className="p-4">
+                {/* New Note Button */}
                 <button
                     onClick={handleCreateNote}
-                    className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white p-3 rounded-xl flex items-center justify-center gap-2 transition-all duration-200 shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40 hover:scale-[1.02] active:scale-[0.98]"
+                    className="w-full btn-onenote px-4 py-2.5 rounded font-medium flex items-center justify-center gap-2 text-sm"
                 >
-                    <Plus className="w-5 h-5" />
-                    <span className="font-medium">New Note</span>
+                    <Plus className="w-4 h-4" />
+                    New Note
                 </button>
             </div>
 
             {/* Search */}
-            <div className="px-4 pb-3">
-                <div className="relative group">
-                    <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-blue-400 transition-colors" />
+            <div className="px-4 py-3 border-b border-[#e1dfdd]">
+                <div className="relative">
+                    <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#605e5c]" />
                     <input
                         type="text"
-                        placeholder="Search notes..."
-                        className="w-full bg-gray-800/50 text-sm text-gray-200 pl-10 pr-3 py-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:bg-gray-800 border border-gray-700/50 transition-all"
+                        placeholder="Search notes"
+                        className="w-full search-input text-sm text-[#323130] pl-9 pr-3 py-2 rounded placeholder-[#a19f9d]"
                     />
                 </div>
             </div>
 
             {/* Notes List */}
-            <nav className="flex-1 overflow-y-auto px-3 py-2 space-y-1 custom-scrollbar">
+            <nav className="flex-1 overflow-y-auto p-2">
                 {notes.length === 0 ? (
-                    <div className="text-center py-8 text-gray-500">
-                        <FileText className="w-12 h-12 mx-auto mb-2 opacity-50" />
-                        <p className="text-sm">No notes yet</p>
-                        <p className="text-xs mt-1">Create your first note!</p>
+                    <div className="text-center py-12 px-4">
+                        <FileText className="w-12 h-12 mx-auto mb-3 text-[#c8c6c4]" />
+                        <p className="text-sm text-[#605e5c] font-medium">No notes</p>
+                        <p className="text-xs text-[#a19f9d] mt-1">Create a new note to get started</p>
                     </div>
                 ) : (
-                    notes.map((note) => (
-                        <div
-                            key={note.id}
-                            onClick={() => setCurrentNote(note)}
-                            className={`group relative px-3 py-3 rounded-lg text-sm cursor-pointer transition-all duration-200 ${currentNote?.id === note.id
-                                    ? 'bg-gradient-to-r from-blue-600/20 to-purple-600/20 text-white border border-blue-500/30 shadow-lg shadow-blue-500/10'
-                                    : 'text-gray-400 hover:bg-gray-800/50 hover:text-white border border-transparent'
-                                }`}
-                        >
-                            <div className="flex items-start justify-between gap-2">
-                                <div className="flex-1 min-w-0">
-                                    <p className="font-medium truncate">{note.title || 'Untitled'}</p>
-                                    <p className="text-xs text-gray-500 mt-0.5">
-                                        {new Date(note.updated_at).toLocaleDateString()}
-                                    </p>
+                    <div className="space-y-1">
+                        {notes.map((note) => (
+                            <div
+                                key={note.id}
+                                onClick={() => setCurrentNote(note)}
+                                className={`group note-card rounded px-3 py-2.5 cursor-pointer ${currentNote?.id === note.id ? 'active' : ''
+                                    }`}
+                            >
+                                <div className="flex items-start justify-between gap-2">
+                                    <div className="flex-1 min-w-0">
+                                        <p className={`font-medium truncate text-sm mb-1 ${currentNote?.id === note.id ? 'text-[#0078d4]' : 'text-[#323130]'
+                                            }`}>
+                                            {note.title || 'Untitled'}
+                                        </p>
+                                        <div className="flex items-center gap-1.5 text-xs text-[#605e5c]">
+                                            <Clock className="w-3 h-3" />
+                                            <span>
+                                                {new Date(note.updated_at).toLocaleDateString('en-US', {
+                                                    month: 'short',
+                                                    day: 'numeric',
+                                                    year: 'numeric'
+                                                })}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <button
+                                        onClick={(e) => handleDeleteNote(e, note.id)}
+                                        className="opacity-0 group-hover:opacity-100 p-1 hover:bg-[#f3f2f1] rounded transition-opacity"
+                                    >
+                                        <Trash2 className="w-3.5 h-3.5 text-[#a4262c]" />
+                                    </button>
                                 </div>
-                                <button
-                                    onClick={(e) => handleDeleteNote(e, note.id)}
-                                    className="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-500/20 rounded transition-all"
-                                >
-                                    <Trash2 className="w-3.5 h-3.5 text-red-400" />
-                                </button>
                             </div>
-                        </div>
-                    ))
+                        ))}
+                    </div>
                 )}
             </nav>
-
-            {/* Settings */}
-            <div className="p-4 border-t border-gray-800/50 bg-gray-900/50">
-                <button className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors w-full p-2 rounded-lg hover:bg-gray-800/50">
-                    <Settings className="w-4 h-4" />
-                    <span>Settings</span>
-                </button>
-            </div>
         </aside>
     );
 }

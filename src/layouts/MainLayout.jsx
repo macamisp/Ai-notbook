@@ -2,9 +2,9 @@ import { Sidebar } from '../components/Sidebar';
 
 export function MainLayout({ children }) {
     return (
-        <div className="flex h-screen bg-gray-950 text-gray-100 overflow-hidden font-sans">
+        <div className="flex h-screen onenote-layout overflow-hidden">
             <Sidebar />
-            <main className="flex-1 overflow-auto relative">
+            <main className="flex-1 overflow-auto bg-[#f3f2f1]">
                 {children}
             </main>
         </div>

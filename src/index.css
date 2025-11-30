@@ -1,83 +1,222 @@
 @import "tailwindcss";
 
 @layer base {
+  * {
+    @apply border-border;
+  }
+
   body {
-    @apply bg-gray-950 text-gray-100 antialiased;
-  }
-
-  /* Custom Scrollbar */
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #374151;
-    border-radius: 3px;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #4B5563;
+    @apply bg-white text-gray-900 antialiased;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 }
 
-/* Tiptap Editor Styles */
+/* OneNote-style Layout */
+.onenote-layout {
+  background: #f3f2f1;
+}
+
+/* Sidebar Styles */
+.onenote-sidebar {
+  background: #ffffff;
+  border-right: 1px solid #e1dfdd;
+}
+
+/* Note Card */
+.note-card {
+  background: #ffffff;
+  border: 1px solid #e1dfdd;
+  transition: all 0.2s ease;
+}
+
+.note-card:hover {
+  border-color: #0078d4;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.note-card.active {
+  background: #f3f2f1;
+  border-color: #0078d4;
+  border-left: 3px solid #0078d4;
+}
+
+/* Toolbar */
+.onenote-toolbar {
+  background: #faf9f8;
+  border-bottom: 1px solid #e1dfdd;
+}
+
+/* Button Styles */
+.btn-onenote {
+  background: #0078d4;
+  color: white;
+  transition: background 0.2s ease;
+}
+
+.btn-onenote:hover {
+  background: #106ebe;
+}
+
+.btn-onenote:active {
+  background: #005a9e;
+}
+
+/* Toolbar Button */
+.toolbar-btn {
+  color: #323130;
+  background: transparent;
+  transition: all 0.15s ease;
+}
+
+.toolbar-btn:hover {
+  background: #f3f2f1;
+}
+
+.toolbar-btn.active {
+  background: #e1dfdd;
+  color: #0078d4;
+}
+
+/* Custom Scrollbar - OneNote Style */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3f2f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c8c6c4;
+  border-radius: 6px;
+  border: 2px solid #f3f2f1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a19f9d;
+}
+
+/* Tiptap Editor - OneNote Style */
 .ProseMirror {
   outline: none;
   min-height: 500px;
-  color: #e5e7eb;
+  color: #323130;
+  line-height: 1.6;
+  font-size: 15px;
+  padding: 24px 0;
 }
 
 .ProseMirror p {
-  margin: 0.75rem 0;
+  margin: 12px 0;
+  color: #323130;
+}
+
+.ProseMirror p:first-child {
+  margin-top: 0;
 }
 
 .ProseMirror h1 {
-  font-size: 2em;
-  font-weight: bold;
-  margin: 1rem 0;
+  font-size: 28px;
+  font-weight: 600;
+  margin: 24px 0 12px;
+  color: #323130;
+  letter-spacing: -0.01em;
 }
 
 .ProseMirror h2 {
-  font-size: 1.5em;
-  font-weight: bold;
-  margin: 0.875rem 0;
+  font-size: 22px;
+  font-weight: 600;
+  margin: 20px 0 10px;
+  color: #323130;
+}
+
+.ProseMirror h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 16px 0 8px;
+  color: #323130;
 }
 
 .ProseMirror ul,
 .ProseMirror ol {
-  padding-left: 1.5rem;
-  margin: 0.75rem 0;
+  padding-left: 28px;
+  margin: 12px 0;
 }
 
 .ProseMirror li {
-  margin: 0.25rem 0;
+  margin: 6px 0;
+  color: #323130;
+}
+
+.ProseMirror ul li::marker {
+  color: #0078d4;
+}
+
+.ProseMirror ol li::marker {
+  color: #0078d4;
+  font-weight: 600;
 }
 
 .ProseMirror blockquote {
-  border-left: 3px solid #3b82f6;
-  padding-left: 1rem;
-  margin: 1rem 0;
-  color: #9ca3af;
+  border-left: 4px solid #0078d4;
+  padding-left: 16px;
+  margin: 16px 0;
+  color: #605e5c;
   font-style: italic;
+  background: #f3f2f1;
+  padding: 12px 16px;
+  border-radius: 0 4px 4px 0;
 }
 
 .ProseMirror code {
-  background: #1f2937;
-  padding: 0.2em 0.4em;
-  border-radius: 0.25rem;
-  font-size: 0.9em;
+  background: #f3f2f1;
+  color: #d13438;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 13px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  border: 1px solid #e1dfdd;
 }
 
 .ProseMirror strong {
-  font-weight: 700;
-  color: #f3f4f6;
+  font-weight: 600;
+  color: #323130;
 }
 
 .ProseMirror em {
   font-style: italic;
-  color: #d1d5db;
+  color: #323130;
+}
+
+/* Input Styles */
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #0078d4;
+}
+
+/* Selection */
+::selection {
+  background: #cce4f7;
+  color: #323130;
+}
+
+/* Search Input */
+.search-input {
+  background: #f3f2f1;
+  border: 1px solid #e1dfdd;
+  transition: all 0.2s ease;
+}
+
+.search-input:focus {
+  background: #ffffff;
+  border-color: #0078d4;
+}
+
+/* Page Container */
+.page-container {
+  background: #ffffff;
+  border: 1px solid #e1dfdd;
+  box-shadow: 0 1.6px 3.6px 0 rgba(0, 0, 0, .132), 0 0.3px 0.9px 0 rgba(0, 0, 0, .108);
 }
